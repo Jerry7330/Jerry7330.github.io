@@ -1,0 +1,195 @@
+/* ================================================================
+   records.css — Records page: form, list, pagination, empty state
+   ================================================================ */
+
+/* ----- Page layout ----- */
+.main.records-page {
+    align-items: flex-start;
+    padding-top: 28px;
+    padding-bottom: 60px;
+}
+
+.records-container {
+    max-width: 720px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ----- Form layout ----- */
+.form-row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.form-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.form-group label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ----- Record list header ----- */
+.record-list-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.record-count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+.record-count span { color: var(--accent); }
+
+/* ----- Empty state ----- */
+.empty-state {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--text-muted);
+}
+.empty-state .empty-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 10px;
+    image-rendering: pixelated;
+}
+.empty-state p {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.5px;
+}
+
+/* ----- Record item (pixel card row) ----- */
+.record-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    background: var(--bg-body);
+    transition: border-color 0.2s;
+    position: relative;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.25);
+}
+.record-item:hover { border-color: var(--text-muted); }
+
+.record-item.today {
+    border-color: var(--accent);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.25), 0 0 8px var(--accent-dim);
+}
+.record-item.today::before {
+    content: 'TODAY';
+    position: absolute;
+    top: -8px; right: 12px;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    color: var(--accent);
+    background: var(--bg-body);
+    padding: 0 6px;
+}
+
+.record-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    min-width: 80px;
+}
+.record-subject {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+.record-duration {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    background: var(--bg-elevated);
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+}
+.record-task {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: #a78bfa;
+    white-space: nowrap;
+    background: rgba(167, 139, 250, 0.12);
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    padding: 2px 8px;
+    letter-spacing: 0.3px;
+}
+
+.record-note {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+/* Delete button */
+.btn-delete {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.btn-delete:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: rgba(248,113,113,0.08);
+}
+
+/* ================================================================
+   RESPONSIVE — records
+   ================================================================ */
+@media (max-width: 640px) {
+    .records-container { gap: 14px; }
+    .form-row { flex-direction: column; gap: 10px; margin-bottom: 10px; }
+
+    .record-item {
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 10px 12px;
+    }
+    .record-date  { min-width: auto; }
+    .record-note  { flex: 1 1 100%; white-space: normal; }
+
+    .pagination button { padding: 5px 10px; font-size: 0.7rem; }
+
+    /* Prevent iOS Safari auto-zoom */
+    .pixel-input,
+    .pixel-select,
+    .pixel-textarea {
+        min-height: 44px;
+        font-size: 16px;
+    }
+    .pixel-textarea { min-height: 88px; }
+}

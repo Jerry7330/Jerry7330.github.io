@@ -1,0 +1,379 @@
+/* ================================================================
+   components.css — Reusable pixel-art UI components
+   ================================================================ */
+
+/* ----- Pixel Card — glassmorphism (semi-transparent + blur + glow) ----- */
+.pixel-card {
+    /* Semi-transparent cold-tone base so the starfield / image shows through */
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    /* Accent-tinted hairline border — auto-adapts per tab via --accent */
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    padding: 36px 32px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow:
+        0 0 20px color-mix(in srgb, var(--accent) 12%, transparent),
+        0 8px 32px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.pixel-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow:
+        0 0 30px color-mix(in srgb, var(--accent) 18%, transparent),
+        0 12px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.pixel-card::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid var(--accent-dim);
+    pointer-events: none;
+}
+.pixel-card::after {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 10px; height: 10px;
+    background: var(--accent);
+}
+
+/* ----- Hero elements ----- */
+.hero-icon {
+    display: inline-block;
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    image-rendering: pixelated;
+    filter: drop-shadow(3px 3px 0 var(--pixel-shadow));
+    animation: pixel-float 3s steps(6) infinite;
+}
+
+@keyframes pixel-float {
+    0%, 100% { transform: translateY(0); }
+    25%      { transform: translateY(-6px); }
+    50%      { transform: translateY(-3px); }
+    75%      { transform: translateY(-8px); }
+}
+
+.hero h1 {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    color: var(--accent);
+    text-transform: uppercase;
+    /* Subtle glow + soft drop shadow (replaces harsh pixel shadow) */
+    text-shadow:
+        0 0 10px color-mix(in srgb, var(--accent) 35%, transparent),
+        0 0 2px  color-mix(in srgb, var(--accent) 45%, transparent),
+        0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-family: var(--font-mono);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    margin-bottom: 28px;
+    line-height: 1.8;
+    letter-spacing: 0.3px;
+}
+
+/* ----- Pixel decorative divider ----- */
+.pixel-divider {
+    width: 48px;
+    height: 4px;
+    margin: 0 auto 20px;
+    background: var(--accent);
+    box-shadow: 6px 0 0 var(--accent-dim),
+               12px 0 0 var(--accent-dim);
+}
+
+/* ----- Quick actions row ----- */
+.quick-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ================================================================
+   PIXEL BUTTONS
+   ================================================================ */
+.btn {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 12px 22px;
+    cursor: pointer;
+    border: 2px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+    transition: color 0.2s, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 3px 3px 0 var(--pixel-shadow);
+    image-rendering: pixelated;
+    z-index: 1;
+}
+.btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+
+/* step-fill pseudo-element */
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.35s steps(8);
+    z-index: -1;
+    pointer-events: none;
+}
+.btn:hover::before { transform: scaleY(1); }
+.btn:hover { color: #fff; transform: translateY(-2px); }
+
+/* Primary button — gradient + glow + hover lift */
+.btn-primary {
+    background: linear-gradient(
+        135deg,
+        var(--accent) 0%,
+        color-mix(in srgb, var(--accent) 78%, #000) 100%
+    );
+    color: #fff;
+    box-shadow:
+        0 4px 15px color-mix(in srgb, var(--accent) 35%, transparent),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+.btn-primary:hover {
+    background: linear-gradient(
+        135deg,
+        var(--accent) 0%,
+        color-mix(in srgb, var(--accent) 78%, #000) 100%
+    );
+    box-shadow:
+        0 6px 20px color-mix(in srgb, var(--accent) 45%, transparent),
+        0 0 20px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+/* Ghost button — accent tint on hover */
+.btn-ghost {
+    background: transparent;
+    color: var(--accent);
+}
+.btn-ghost:hover {
+    background: color-mix(in srgb, var(--accent) 10%, transparent);
+    box-shadow:
+        0 0 15px color-mix(in srgb, var(--accent) 15%, transparent),
+        3px 3px 0 var(--pixel-shadow);
+}
+
+/* ================================================================
+   BACK BUTTON — pixel style
+   ================================================================ */
+.btn-back {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 6px 14px;
+    letter-spacing: 1px;
+    display: inline-block;
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+    transition: all 0.15s;
+    margin-bottom: 16px;
+}
+.btn-back:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.btn-back:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+
+/* ================================================================
+   FORM ELEMENTS — pixel inputs, select, textarea
+   ================================================================ */
+.pixel-input,
+.pixel-select,
+.pixel-textarea {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    background: var(--bg-body);
+    color: var(--text-primary);
+    border: 2px solid var(--border);
+    padding: 10px 12px;
+    width: 100%;
+    outline: none;
+    transition: border-color 0.2s;
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.3);
+    letter-spacing: 0.3px;
+}
+.pixel-input:focus,
+.pixel-select:focus,
+.pixel-textarea:focus {
+    border-color: var(--accent);
+    box-shadow: inset 2px 2px 0 rgba(0,0,0,0.3), 0 0 0 2px var(--accent-dim);
+}
+.pixel-textarea {
+    resize: vertical;
+    min-height: 72px;
+}
+
+/* Custom select arrow */
+.pixel-select {
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M0 0l6 8 6-8z' fill='%238890a0'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+}
+.pixel-select option {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+/* ----- Error state ----- */
+.pixel-input.has-error,
+.pixel-select.has-error,
+.pixel-textarea.has-error {
+    border-color: var(--danger);
+    box-shadow: inset 2px 2px 0 var(--danger-dim), 0 0 6px rgba(248,113,113,0.25);
+}
+.error-msg {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--danger);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+    display: none;
+}
+.error-msg.visible { display: block; }
+
+/* ================================================================
+   SECTION TITLE
+   ================================================================ */
+.section-title {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    position: relative;
+}
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0;
+    width: 32px; height: 2px;
+    background: var(--accent);
+}
+
+/* ================================================================
+   TOAST
+   ================================================================ */
+.toast {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 1px;
+    padding: 12px 24px;
+    border: 2px solid var(--accent);
+    background: var(--bg-elevated);
+    color: var(--accent);
+    box-shadow: 4px 4px 0 var(--pixel-shadow);
+    animation: toast-in 0.25s steps(4) forwards, toast-out 0.3s steps(4) 1.7s forwards;
+    pointer-events: none;
+}
+@keyframes toast-in {
+    from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+    to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes toast-out {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+/* ================================================================
+   PAGINATION
+   ================================================================ */
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+.pagination button {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    background: var(--bg-body);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+}
+.pagination button:hover {
+    color: var(--text-primary);
+    border-color: var(--accent);
+}
+.pagination button:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+}
+.pagination button.active-page {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 700;
+}
+.pagination button:disabled {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+}
+.pagination .page-info {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* ================================================================
+   RESPONSIVE — glassmorphism fallback (mobile)
+   ================================================================ */
+/* On small screens, reduce backdrop blur (GPU cost) and raise opacity
+   so cards stay readable even where backdrop-filter is unsupported. */
+@media (max-width: 640px) {
+    .pixel-card {
+        background: rgba(15, 23, 42, 0.78);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+}

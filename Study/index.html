@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow - 学习追踪工具</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+    <!-- ================================================================
+    Shared CSS layers
+    ================================================================ -->
+    <link rel="stylesheet" href="shared/css/variables.css">
+    <link rel="stylesheet" href="shared/css/base.css">
+    <link rel="stylesheet" href="shared/css/components.css">
+    <link rel="stylesheet" href="shared/css/layout.css">
+    <link rel="stylesheet" href="shared/stars/stars.css">
+
+    <!-- ================================================================
+    Feature module CSS (empty stubs — to be implemented)
+    ================================================================ -->
+    <link rel="stylesheet" href="records/records.css">
+    <link rel="stylesheet" href="dashboard/dashboard.css">
+    <link rel="stylesheet" href="pomodoro/pomodoro.css">
+    <link rel="stylesheet" href="pomodoro/pomodoro-timer.css">
+    <link rel="stylesheet" href="cards/cards.css">
+    <link rel="stylesheet" href="mindmap/mindmap.css">
+    <link rel="stylesheet" href="tasks/tasks.css">
+    <link rel="stylesheet" href="achievements/achievements.css">
+    <link rel="stylesheet" href="settings/settings.css">
+    <link rel="stylesheet" href="reminders/reminder.css">
+</head>
+<body>
+
+    <!-- ================================================================
+    STARFIELD CANVAS (full-screen, fixed behind everything)
+    ================================================================ -->
+    <canvas id="starfield"></canvas>
+
+    <!-- ================================================================
+    BACKGROUND THEME LAYERS (image backgrounds + readability overlay)
+    ================================================================ -->
+    <div id="theme-bg"></div>
+    <div id="theme-overlay"></div>
+
+    <!-- ================================================================
+    NAVBAR
+    ================================================================ -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <button class="logo" id="logoBtn" title="返回仪表盘" aria-label="返回仪表盘">
+                <span class="logo-icon">SF</span>
+                StudyFlow
+            </button>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><button class="active" data-tab="dashboard">[ 仪表盘 ]</button></li>
+                <li><button data-tab="pomodoro">[ 番茄钟 ]</button></li>
+                <li><button data-tab="records">[ 记录 ]</button></li>
+                <li><button data-tab="tasks">[ 任务 ]<span class="nav-badge" id="badge-tasks"></span></button></li>
+                <li><button data-tab="cards">[ 知识卡片 ]<span class="nav-badge" id="badge-cards"></span></button></li>
+                <li><button data-tab="settings">[ 设置 ]</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ================================================================
+    MAIN CONTENT — empty shell, populated by main.js router
+    ================================================================ -->
+    <main class="main" id="mainContent">
+        <div class="pixel-card">
+            <div class="hero">
+                <div class="hero-icon">🚀</div>
+                <h1>欢迎使用 StudyFlow</h1>
+                <div class="pixel-divider"></div>
+                <p>
+                    一站式学习追踪工具，帮助你高效规划学习时间、<br>
+                    记录成长轨迹、巩固知识体系。<br>
+                    让每一次学习都清晰可见。
+                </p>
+                <div class="quick-actions">
+                    <button class="btn btn-primary" onclick="switchTab('pomodoro')">⏱ 开始专注</button>
+                    <button class="btn btn-ghost" onclick="switchTab('records')">&gt; 查看记录</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================================================================
+    FOOTER
+    ================================================================ -->
+    <footer class="footer">
+        <p>© 2026 <span>StudyFlow</span> · 学习追踪工具 · 保持专注，持续成长</p>
+    </footer>
+
+    <!-- ================================================================
+    SCRIPTS — main.js is the entry point (ES module)
+    ================================================================ -->
+    <script type="module" src="main.js"></script>
+
+</body>
+</html>

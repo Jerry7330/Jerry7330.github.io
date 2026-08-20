@@ -1,0 +1,31 @@
+/* ================================================================
+   variables.css — Global CSS custom properties for StudyFlow
+   ================================================================ */
+
+:root {
+    /* ----- Palette ----- */
+    --accent:              #0ea5e9;
+    --accent-dim:          rgba(14, 165, 233, 0.18);
+    --bg-body:             #0b0d14;
+    --bg-surface:          rgba(16, 18, 26, 0.92);
+    --bg-elevated:         rgba(24, 27, 38, 0.94);
+    --text-primary:        #e0e4ed;
+    --text-secondary:      #8890a0;
+    --text-muted:          #545c6a;
+    --border:              #252a35;
+    --pixel-shadow:        #06070c;
+
+    /* ----- Error / danger ----- */
+    --danger:              #f87171;
+    --danger-dim:          rgba(248, 113, 113, 0.15);
+
+    /* ----- Typography ----- */
+    --font-mono:           'Cascadia Code', 'SF Mono', 'Consolas', 'Courier New', 'SimHei', monospace;
+    --font-sans:           'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+    /* ----- Spacing ----- */
+    --nav-height:          56px;
+    --nav-height-mobile:   50px;
+    --page-padding:        40px 20px;
+    --page-padding-mobile: 28px 20px 60px;
+}

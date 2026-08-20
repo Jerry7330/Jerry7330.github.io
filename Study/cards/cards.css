@@ -1,0 +1,877 @@
+/* ================================================================
+   cards.css — StudyFlow Knowledge Cards module styles
+   ================================================================ */
+
+/* ----- Page layout ----- */
+.main.cards-page {
+    align-items: flex-start;
+    padding-top: 28px;
+    padding-bottom: 60px;
+}
+
+.cards-container {
+    max-width: 560px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ================================================================
+   ENTRY PAGE
+   ================================================================ */
+
+/* Quick-stats row */
+.cards-quick-stats {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+}
+
+.cards-stat-badge {
+    background: var(--bg-body);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    text-align: center;
+    min-width: 80px;
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+}
+.cards-stat-badge .badge-value {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1.2;
+}
+.cards-stat-badge .badge-label {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+/* ----- Big feature buttons ----- */
+.cards-feature-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.cards-feature-btn {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 16px 20px;
+    min-width: 180px;
+    cursor: pointer;
+    border: 2px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    transition: color 0.2s;
+    box-shadow: 3px 3px 0 var(--pixel-shadow);
+    image-rendering: pixelated;
+    z-index: 1;
+    background: transparent;
+    color: var(--accent);
+}
+.cards-feature-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+.cards-feature-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.35s steps(8);
+    z-index: -1;
+    pointer-events: none;
+}
+.cards-feature-btn:hover::before { transform: scaleY(1); }
+.cards-feature-btn:hover { color: #fff; }
+
+/* Primary (淡紫背景) */
+.cards-feature-btn.primary {
+    background: #a78bfa;
+    border-color: #a78bfa;
+    color: #1e1b2e;
+}
+.cards-feature-btn.primary::before { background: #8b5cf6; }
+.cards-feature-btn.primary:hover { color: #fff; }
+
+.cards-feature-btn .btn-title {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+}
+.cards-feature-btn .btn-sub {
+    display: block;
+    font-size: 0.68rem;
+    opacity: 0.8;
+    letter-spacing: 0.5px;
+}
+
+/* ================================================================
+   QUICK CREATE
+   ================================================================ */
+.cards-quick-create {
+    border-top: 2px solid var(--border);
+    padding-top: 16px;
+}
+
+.cards-quick-create-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.cards-quick-links {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.cards-quick-link {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px 16px;
+    letter-spacing: 0.5px;
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+    transition: all 0.15s;
+}
+.cards-quick-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+.cards-quick-link:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+
+/* ================================================================
+   REVIEW SUB-PAGE — 3D flip card
+   ================================================================ */
+
+/* Review header — remaining count badge */
+.cards-review-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.cards-review-title {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.cards-review-remain {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: var(--bg-body);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    letter-spacing: 1px;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+}
+
+/* 3D flip container */
+.cards-flip-scene {
+    perspective: 1200px;
+    margin: 14px 0;
+    min-height: 220px;
+}
+.cards-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    transform-style: preserve-3d;
+    /* GPU acceleration — do NOT set backface-visibility here, it would hide
+       the whole card (including the answer buttons) once rotated 180°. */
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.4s steps(8);
+    cursor: pointer;
+}
+.cards-flip-inner.flipped {
+    transform: translate3d(0, 0, 0) rotateY(180deg);
+}
+
+/* Front & back faces — backface-visibility goes HERE (per face) */
+.cards-flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--bg-surface);
+    border: 2px solid var(--border);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 0 var(--pixel-shadow);
+    text-align: center;
+}
+.cards-flip-face.front {
+    z-index: 2;
+    pointer-events: auto;
+}
+.cards-flip-face.back {
+    /* Keep translateZ(0) for the GPU layer, then rotate */
+    transform: translateZ(0) rotateY(180deg);
+    background: var(--bg-elevated);
+    z-index: 1;
+    pointer-events: none;
+}
+/* When flipped: swap stacking + pointer-events so back-face buttons are clickable */
+.cards-flip-inner.flipped .cards-flip-face.front {
+    z-index: 1;
+    pointer-events: none;
+}
+.cards-flip-inner.flipped .cards-flip-face.back {
+    z-index: 2;
+    pointer-events: auto;
+}
+
+/* Front content */
+.cards-review-front {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+    word-break: break-word;
+}
+.cards-review-tags {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+.cards-review-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--accent);
+    background: var(--bg-body);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    letter-spacing: 0.5px;
+}
+.cards-review-hint {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+/* Back content */
+.cards-review-back {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    color: var(--text-primary);
+    white-space: pre-wrap;
+    line-height: 1.7;
+    margin-bottom: 16px;
+    word-break: break-word;
+}
+
+/* Answer buttons (记住了/需复习) */
+.cards-review-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.cards-answer-btn {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 10px 20px;
+    min-width: 120px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.2s;
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+    image-rendering: pixelated;
+    z-index: 1;
+}
+.cards-answer-btn:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+.cards-answer-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s steps(6);
+    z-index: -1;
+}
+.cards-answer-btn:hover::before { transform: scaleY(1); }
+
+.cards-answer-btn.remember {
+    background: transparent;
+    color: #22c55e;
+    border: 2px solid #22c55e;
+}
+.cards-answer-btn.remember::before { background: #22c55e; }
+.cards-answer-btn.remember:hover { color: #fff; }
+
+.cards-answer-btn.again {
+    background: transparent;
+    color: var(--danger);
+    border: 2px solid var(--danger);
+}
+.cards-answer-btn.again::before { background: var(--danger); }
+.cards-answer-btn.again:hover { color: #fff; }
+
+/* ================================================================
+   MANAGE SUB-PAGE — filter, search, grid, pagination, modals
+   ================================================================ */
+
+/* Filter row: tag cloud + search */
+.cards-manage-filter {
+    margin-bottom: 16px;
+}
+.cards-tag-cloud {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 12px;
+}
+.cards-tag-chip {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--bg-body);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px 10px;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+    white-space: nowrap;
+}
+.cards-tag-chip:hover { color: var(--text-primary); border-color: var(--accent); }
+.cards-tag-chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 700;
+}
+.cards-tag-chip .tag-count {
+    font-size: 0.6rem;
+    opacity: 0.7;
+    margin-left: 4px;
+}
+
+/* Tag size varies by count */
+.cards-tag-chip.size-1 { font-size: 0.66rem; }
+.cards-tag-chip.size-2 { font-size: 0.72rem; }
+.cards-tag-chip.size-3 { font-size: 0.78rem; }
+.cards-tag-chip.size-4 { font-size: 0.85rem; font-weight: 700; }
+
+.cards-manage-search {
+    width: 100%;
+}
+
+/* Card grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.cards-manage-card {
+    background: var(--bg-body);
+    border: 1px solid var(--border);
+    padding: 14px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    transition: border-color 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.cards-manage-card:hover { border-color: var(--accent); }
+.cards-manage-card.expanded { border-color: var(--accent); box-shadow: 2px 2px 0 rgba(0,0,0,0.3), 0 0 8px var(--accent-dim); }
+
+.cards-manage-card-front {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.5;
+    /* 3-line clamp */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-word;
+}
+.cards-manage-card.expanded .cards-manage-card-front {
+    -webkit-line-clamp: unset;
+    overflow: visible;
+}
+.cards-manage-card-back {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    display: none;
+}
+.cards-manage-card.expanded .cards-manage-card-back { display: block; }
+
+.cards-manage-card-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+.cards-manage-card-tag {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: var(--accent);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+}
+.cards-manage-card-meta {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+.cards-manage-card-meta.due { color: var(--accent); }
+
+.cards-manage-card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: auto;
+}
+.cards-manage-card-actions .btn {
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    min-width: auto;
+    flex: 1;
+    text-align: center;
+}
+.cards-edit-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    flex: 1;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+}
+.cards-edit-btn:hover { color: var(--accent); border-color: var(--accent); }
+.cards-del-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    flex: 1;
+    letter-spacing: 0.5px;
+    transition: all 0.15s;
+}
+.cards-del-btn:hover { color: var(--danger); border-color: var(--danger); }
+
+/* Manage pagination */
+.cards-manage-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.cards-manage-pagination button {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    background: var(--bg-body);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+}
+.cards-manage-pagination button:hover { color: var(--text-primary); border-color: var(--accent); }
+.cards-manage-pagination button.active-page {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    font-weight: 700;
+}
+.cards-manage-pagination button:disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+
+/* ================================================================
+   FROM-RECORDS list
+   ================================================================ */
+.cards-from-record-item {
+    border: 1px solid var(--border);
+    background: var(--bg-body);
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.25);
+    transition: border-color 0.15s;
+}
+.cards-from-record-item:hover { border-color: var(--accent); }
+.cards-from-record-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+.cards-from-record-date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.cards-from-record-subject {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    flex: 1;
+}
+.cards-from-record-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+/* ================================================================
+   PIXEL MODAL (edit / delete confirm)
+   ================================================================ */
+.cards-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(6, 7, 12, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.cards-modal {
+    background: var(--bg-elevated);
+    border: 2px solid var(--accent);
+    max-width: 420px;
+    width: 100%;
+    padding: 26px 22px;
+    text-align: center;
+    box-shadow: 6px 6px 0 var(--pixel-shadow);
+    position: relative;
+}
+.cards-modal::after {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 10px; height: 10px;
+    background: var(--accent);
+}
+.cards-modal-title {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+}
+.cards-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+.cards-modal-desc {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* Edit modal form fields left-aligned */
+.cards-modal.text-left { text-align: left; }
+
+/* Empty state (shared) */
+.cards-empty {
+    text-align: center;
+    padding: 36px 20px;
+    color: var(--text-muted);
+}
+.cards-empty .empty-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 8px;
+    image-rendering: pixelated;
+}
+.cards-empty p {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+/* Bottom action row */
+.cards-bottom-actions {
+    text-align: center;
+    margin-top: 4px;
+}
+
+/* ================================================================
+   MIND-MAP CARD (review / create / manage integration)
+   ================================================================ */
+
+/* Review: larger flip target for mind-map cards */
+.cards-flip-inner.mindmap-mode { height: 400px; }
+.cards-flip-inner.mindmap-mode .cards-flip-face.back {
+    justify-content: flex-start;
+    padding: 0;
+    align-items: stretch;
+}
+.cards-flip-inner.mindmap-mode .cards-review-actions {
+    padding: 10px 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Front: root-node hint */
+.card-mindmap-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+}
+.mindmap-root-icon {
+    font-size: 46px;
+    line-height: 1;
+    image-rendering: pixelated;
+}
+.mindmap-root-title {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0ea5e9;
+    text-align: center;
+    line-height: 1.5;
+    word-break: break-word;
+}
+.mindmap-hint-text {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: rgba(148, 163, 184, 0.6);
+}
+
+/* Back: embedded mini mind map */
+.card-mindmap-container {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: rgba(15, 23, 42, 0.5);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+.mindmap-mini-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+.btn-expand {
+    font-family: var(--font-mono);
+    background: transparent;
+    border: 1px solid rgba(14, 165, 233, 0.4);
+    color: #0ea5e9;
+    padding: 4px 10px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+}
+.btn-expand:hover { background: rgba(14, 165, 233, 0.12); }
+.mindmap-mini-canvas-wrapper {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+#mindmap-mini-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: none;   /* let our own pan/zoom handle touch gestures */
+}
+.mindmap-mini-legend {
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: rgba(148, 163, 184, 0.5);
+    text-align: center;
+    border-top: 1px solid rgba(148, 163, 184, 0.1);
+    flex-shrink: 0;
+}
+
+/* Create: mind-map toggle */
+.cards-mindmap-toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    letter-spacing: 0.5px;
+}
+.cards-mindmap-toggle {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+.cards-mindmap-toggle-hint {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    letter-spacing: 0.3px;
+}
+.form-group.is-mindmap-hidden { opacity: 0.45; }
+
+/* Manage: badge + button + edit-modal note */
+.badge-mindmap {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.15);
+    border: 1px solid rgba(14, 165, 233, 0.4);
+    padding: 1px 6px;
+    letter-spacing: 0.3px;
+}
+.cards-mindmap-btn {
+    background: none;
+    border: 1px solid rgba(14, 165, 233, 0.4);
+    color: #0ea5e9;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 4px 10px;
+    flex: 1;
+    letter-spacing: 0.3px;
+    transition: all 0.15s;
+}
+.cards-mindmap-btn:hover { background: rgba(14, 165, 233, 0.12); border-color: #0ea5e9; }
+.cards-modal-mindmap-note {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #7dd3fc;
+    background: rgba(14, 165, 233, 0.1);
+    border: 1px dashed rgba(14, 165, 233, 0.4);
+    padding: 10px 12px;
+}
+
+/* Manage header action row + mind-map card accent */
+.cards-manage-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 4px 0 16px;
+}
+.cards-manage-card.card-mindmap {
+    border-left: 3px solid #a78bfa;
+}
+
+@media (max-width: 480px) {
+    .cards-flip-inner.mindmap-mode { height: 340px; }
+    .mindmap-root-title { font-size: 1.15rem; }
+}
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 768px) {
+    .cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+    .cards-feature-btn {
+        min-width: 150px;
+        padding: 14px 16px;
+    }
+    .cards-quick-stats { gap: 8px; }
+    .cards-stat-badge { padding: 8px 12px; min-width: 60px; }
+    .cards-stat-badge .badge-value { font-size: 1.1rem; }
+    .cards-modal { padding: 22px 16px; }
+}
+
+@media (max-width: 480px) {
+    .cards-feature-btns { flex-direction: column; }
+    .cards-feature-btn { width: 100%; }
+    .cards-quick-links { flex-direction: column; }
+    .cards-quick-link { width: 100%; }
+    .cards-grid { grid-template-columns: 1fr; }
+
+    /* Review card full width + bigger flip touch target */
+    .cards-flip-scene { min-height: 200px; }
+    .cards-flip-inner { height: 200px; }
+    .cards-review-front { font-size: 1.05rem; }
+    .cards-answer-btn {
+        min-width: 100%;
+        min-height: 44px;
+        padding: 12px 20px;
+        font-size: 0.85rem;
+    }
+    .cards-review-actions { flex-direction: column; }
+}

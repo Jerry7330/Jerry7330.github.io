@@ -1,0 +1,925 @@
+/* ================================================================
+   dashboard.css — StudyFlow Dashboard module styles
+   ================================================================ */
+
+/* ----- Page layout ----- */
+.main.dashboard-page {
+    align-items: flex-start;
+    padding-top: 24px;
+    padding-bottom: 60px;
+}
+
+.dashboard-container {
+    max-width: 820px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ================================================================
+   WELCOME SECTION
+   ================================================================ */
+.welcome-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 22px 26px;
+    box-shadow: 3px 3px 0 var(--pixel-shadow);
+    position: relative;
+}
+.welcome-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--accent);
+}
+
+.welcome-logo {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    display: block;
+}
+.welcome-logo .logo-diamond {
+    display: inline-block;
+    margin-right: 4px;
+    font-size: 1rem;
+}
+
+.welcome-greeting {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+}
+
+.welcome-date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+/* ================================================================
+   STATS GRID — 4 cards
+   ================================================================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.stat-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 18px 14px;
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+    text-align: center;
+    position: relative;
+    transition: border-color 0.15s;
+}
+.stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px; height: 6px;
+    background: var(--accent);
+    opacity: 0.6;
+}
+
+.stat-card.clickable {
+    cursor: pointer;
+}
+.stat-card.clickable:hover {
+    border-color: var(--accent);
+    box-shadow: 2px 2px 0 var(--pixel-shadow), 0 0 8px var(--accent-dim);
+}
+.stat-card.clickable:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+
+.stat-card-icon {
+    display: block;
+    font-size: 1.3rem;
+    margin-bottom: 6px;
+    image-rendering: pixelated;
+}
+
+.stat-card-value {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    line-height: 1.2;
+}
+.stat-card-value.empty {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.stat-card-unit {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+.stat-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 6px;
+}
+
+.stat-card.clickable .stat-card-label::after {
+    content: ' →';
+    font-size: 0.6rem;
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+.stat-card.clickable:hover .stat-card-label::after {
+    opacity: 1;
+}
+
+/* ================================================================
+   TODAY ACTIVITY SECTION
+   ================================================================ */
+.activity-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 20px 22px;
+    box-shadow: 3px 3px 0 var(--pixel-shadow);
+}
+
+.activity-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+}
+
+/* Mini record rows */
+.activity-mini-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 6px;
+    background: var(--bg-body);
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: border-color 0.15s;
+}
+.activity-mini-item:hover {
+    border-color: var(--accent);
+}
+.activity-mini-item:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+}
+
+.activity-mini-subject {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+.activity-mini-duration {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    background: var(--bg-elevated);
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+}
+.activity-mini-note {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+.activity-mini-time {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
+/* Empty state */
+.activity-empty {
+    text-align: center;
+    padding: 28px 20px;
+    color: var(--text-muted);
+}
+.activity-empty .empty-icon {
+    font-size: 2.4rem;
+    display: block;
+    margin-bottom: 8px;
+    image-rendering: pixelated;
+}
+.activity-empty p {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+/* ================================================================
+   WEEK TASK PROGRESS CARD
+   ================================================================ */
+.task-progress-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+.task-progress-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: var(--accent);
+}
+.task-progress-card:hover {
+    border-color: var(--accent);
+    box-shadow: 2px 2px 0 var(--pixel-shadow), 0 0 8px var(--accent-dim);
+}
+.task-progress-card:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 var(--pixel-shadow);
+}
+.task-progress-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.task-progress-card-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+.task-progress-card-pct {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+.task-progress-card-track {
+    height: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+    overflow: hidden;
+}
+.task-progress-card-fill {
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.4s steps(8);
+    box-shadow: 0 0 8px var(--accent-dim);
+}
+.task-progress-card-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* ================================================================
+   DASHBOARD DETAIL sub-page — charts + data table
+   ================================================================ */
+
+/* ----- Detail page layout ----- */
+.detail-page {
+    max-width: 820px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* ----- Return nav row ----- */
+.detail-top-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.detail-top-bar .btn-back {
+    margin-bottom: 0;
+}
+.detail-page-title {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ----- Chart cards grid (bar + doughnut side by side) ----- */
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.chart-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    box-shadow: 3px 3px 0 var(--pixel-shadow);
+}
+.chart-card.full-width {
+    grid-column: 1 / -1;
+}
+.chart-card-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+}
+.chart-card canvas {
+    max-height: 250px;
+}
+
+/* ----- Chart empty state ----- */
+.chart-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    color: var(--text-muted);
+}
+.chart-empty-icon {
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+    image-rendering: pixelated;
+}
+.chart-empty-text {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+}
+
+/* ================================================================
+   DATA TABLE — zebra stripe
+   ================================================================ */
+.detail-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+}
+.detail-data-table th,
+.detail-data-table td {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+.detail-data-table thead th {
+    background: var(--bg-elevated);
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+}
+.detail-data-table tbody tr:nth-child(even) {
+    background: rgba(255,255,255,0.02);
+}
+.detail-data-table tbody tr:nth-child(odd) {
+    background: var(--bg-body);
+}
+.detail-data-table tbody tr:hover td {
+    background: var(--bg-elevated);
+}
+.detail-data-table .col-date {
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+}
+.detail-data-table .col-dow {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    margin-left: 6px;
+}
+.detail-data-table .col-today-tag {
+    font-size: 0.58rem;
+    color: var(--accent);
+    margin-left: 4px;
+}
+.detail-data-table .col-duration {
+    text-align: right;
+    font-weight: 700;
+    color: var(--accent);
+    white-space: nowrap;
+}
+.detail-data-table .col-subject {
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+/* ----- Detail empty (global) ----- */
+.detail-empty {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    letter-spacing: 0.5px;
+}
+.detail-empty .empty-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+    image-rendering: pixelated;
+}
+
+/* ----- Bottom action row ----- */
+.detail-bottom-actions {
+    text-align: center;
+    margin-top: 4px;
+}
+
+/* ================================================================
+   RESPONSIVE — tablet (≤768px)
+   ================================================================ */
+@media (max-width: 768px) {
+    /* Stats grid: 4 → 2 columns */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .stat-card-value {
+        font-size: 1.5rem;
+    }
+
+    /* Welcome card */
+    .welcome-card {
+        padding: 18px 16px;
+    }
+    .welcome-greeting {
+        font-size: 0.82rem;
+    }
+
+    /* Activities */
+    .activity-mini-item {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+    .activity-mini-note {
+        flex: 1 1 100%;
+        white-space: normal;
+    }
+
+    /* Detail: charts go single-column */
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+    .chart-card canvas {
+        max-height: 220px;
+    }
+
+    /* Detail: table scrolls on small screens */
+    .detail-data-table {
+        font-size: 0.72rem;
+    }
+    .detail-data-table th,
+    .detail-data-table td {
+        padding: 8px 10px;
+    }
+    .detail-top-bar {
+        flex-wrap: wrap;
+    }
+}
+
+/* ================================================================
+   RESPONSIVE — phone (≤480px)
+   ================================================================ */
+@media (max-width: 480px) {
+    .dashboard-container {
+        gap: 12px;
+    }
+    .welcome-card {
+        padding: 14px 12px;
+    }
+    .welcome-logo {
+        font-size: 0.95rem;
+    }
+    .welcome-greeting {
+        font-size: 0.75rem;
+    }
+    .welcome-date {
+        font-size: 0.65rem;
+    }
+
+    /* Stats grid: stay 2×2 but smaller */
+    .stat-card {
+        padding: 12px 8px;
+    }
+    .stat-card-value {
+        font-size: 1.2rem;
+    }
+    .stat-card-icon {
+        font-size: 1.1rem;
+    }
+    .stat-card-label {
+        font-size: 0.6rem;
+    }
+
+    /* Activity */
+    .activity-card {
+        padding: 14px 12px;
+    }
+    .activity-mini-item {
+        padding: 8px 10px;
+        gap: 6px;
+    }
+    .activity-mini-subject {
+        font-size: 0.72rem;
+    }
+    .activity-mini-duration {
+        font-size: 0.68rem;
+    }
+
+    /* Detail page */
+    .detail-page {
+        gap: 12px;
+    }
+    .chart-card {
+        padding: 14px;
+    }
+    .chart-card canvas {
+        max-height: 190px;
+    }
+    .detail-data-table {
+        font-size: 0.68rem;
+    }
+    .detail-data-table th,
+    .detail-data-table td {
+        padding: 6px 8px;
+    }
+    .detail-page-title {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+}
+
+/* ================================================================
+   INSIGHTS — 学习建议 cards
+   ================================================================ */
+.insights-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.insight-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    background: var(--bg-surface);
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+}
+.insight-warning { border-left-color: #fbbf24; }
+.insight-danger  { border-left-color: var(--danger); }
+.insight-info    { border-left-color: var(--accent); }
+.insight-hours   { border-left-color: #a78bfa; }
+
+.insight-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+    margin-top: 1px;
+    image-rendering: pixelated;
+    flex: 0 0 auto;
+}
+
+.insight-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.insight-title {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.insight-text {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+.insight-text b {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.insight-sub {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    letter-spacing: 0.3px;
+}
+
+.insight-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.insight-list li {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+.insight-list li::before {
+    content: '• ';
+    color: var(--accent);
+}
+
+.insight-action {
+    margin-left: auto;
+    align-self: center;
+    flex: 0 0 auto;
+    padding: 5px 14px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+.insight-action:hover {
+    background: var(--accent);
+    color: #04121c;
+}
+.insight-action:active {
+    transform: translate(1px, 1px);
+}
+
+/* ----- Productive-hours CSS bar chart ----- */
+.insight-hours-body {
+    display: block;
+}
+.hours-chart {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    height: 78px;
+    margin: 8px 0;
+    overflow-x: auto;
+    padding-bottom: 2px;
+}
+.hours-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 0 0 auto;
+    min-width: 10px;
+    height: 100%;
+}
+.hours-col-fill {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    width: 9px;
+}
+.hours-col-bar {
+    width: 100%;
+    background: var(--text-muted);
+    opacity: 0.55;
+    transition: height 0.3s;
+}
+.hours-col.peak .hours-col-bar {
+    background: var(--accent);
+    opacity: 1;
+    box-shadow: 0 0 6px var(--accent-dim);
+}
+.hours-col-label {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1;
+}
+.hours-col.peak .hours-col-label {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+/* ----- Insight responsive ----- */
+@media (max-width: 480px) {
+    .insight-card {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 14px;
+    }
+    .insight-action {
+        margin-left: 0;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ================================================================
+   WEEKLY GOAL — 本周目标进度条
+   ================================================================ */
+.weekly-goal-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 16px 18px;
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+    position: relative;
+}
+.weekly-goal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: #34d399;
+}
+
+.weekly-goal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.weekly-goal-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 1px;
+}
+.weekly-goal-edit {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    padding: 4px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+}
+.weekly-goal-edit:hover {
+    background: var(--accent);
+    color: #04121c;
+}
+
+.weekly-goal-track {
+    height: 12px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.weekly-goal-fill {
+    height: 100%;
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.4);
+    transition: width 0.4s steps(8);
+}
+.weekly-goal-fill.done {
+    background: #fbbf24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.5);
+}
+
+.weekly-goal-sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+.weekly-goal-empty .weekly-goal-sub {
+    color: var(--text-muted);
+}
+
+/* ================================================================
+   GOAL EDITOR MODAL
+   ================================================================ */
+.goal-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(6, 7, 12, 0.82);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.goal-modal {
+    background: var(--bg-elevated);
+    border: 2px solid var(--accent);
+    max-width: 380px;
+    width: 100%;
+    padding: 26px 24px;
+    text-align: center;
+    box-shadow: 6px 6px 0 var(--pixel-shadow);
+    position: relative;
+}
+.goal-modal::after {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 10px; height: 10px;
+    background: var(--accent);
+}
+.goal-modal-title {
+    font-family: var(--font-mono);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+.goal-modal-hint {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+.goal-modal-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+.goal-modal-row .pixel-input {
+    width: 110px;
+    text-align: center;
+}
+.goal-modal-unit {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.goal-modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+    .goal-modal {
+        padding: 22px 16px;
+    }
+    .weekly-goal-head {
+        flex-wrap: wrap;
+    }
+}

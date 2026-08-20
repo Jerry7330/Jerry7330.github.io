@@ -1,0 +1,246 @@
+/* ================================================================
+   achievements.css — 成就 / 激励系统样式
+   ================================================================ */
+
+/* ================================================================
+   成就页面
+   ================================================================ */
+.main.achievements-page {
+    align-items: flex-start;
+    padding-top: 24px;
+    padding-bottom: 60px;
+}
+
+.ach-container {
+    max-width: 760px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ach-subtitle {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+}
+
+/* ----- 进度摘要 ----- */
+.ach-summary {
+    background: var(--bg-body);
+    border: 1px solid var(--border);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+}
+.ach-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+.ach-summary-title {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+}
+.ach-summary-pct {
+    font-family: var(--font-mono);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+.ach-progress-track {
+    height: 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+.ach-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent-dim);
+    transition: width 0.4s steps(8);
+}
+.ach-summary-sub {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* ----- 断签提醒 ----- */
+.ach-streak-warn {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+/* ----- 徽章网格 ----- */
+.ach-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.ach-badge {
+    position: relative;
+    background: var(--bg-body);
+    border: 1px solid var(--border);
+    padding: 16px 10px 12px;
+    text-align: center;
+    box-shadow: 2px 2px 0 var(--pixel-shadow);
+    transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.ach-badge.unlocked {
+    border-color: var(--accent);
+    box-shadow: 2px 2px 0 var(--pixel-shadow), 0 0 8px var(--accent-dim);
+}
+.ach-badge.unlocked:hover {
+    transform: translate(-1px, -1px);
+}
+
+.ach-badge.locked {
+    opacity: 0.55;
+    filter: grayscale(0.75);
+}
+
+.ach-badge-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 8px;
+    image-rendering: pixelated;
+}
+
+.ach-badge-lock {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 0.8rem;
+    opacity: 0.9;
+}
+
+.ach-badge-name {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+.ach-badge.locked .ach-badge-name {
+    color: var(--text-secondary);
+}
+
+.ach-badge-meta {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+    line-height: 1.4;
+}
+.ach-badge.unlocked .ach-badge-meta {
+    color: #34d399;
+}
+
+.ach-bottom-actions {
+    text-align: center;
+}
+
+/* ================================================================
+   解锁动画 toast（右上角堆叠）
+   ================================================================ */
+.achievement-toast-host {
+    position: fixed;
+    top: 74px;
+    right: 16px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.achievement-toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+    max-width: 300px;
+    padding: 12px 16px;
+    background: var(--bg-elevated);
+    border: 2px solid var(--accent);
+    box-shadow: 4px 4px 0 var(--pixel-shadow);
+    animation: ach-slide-in 0.35s steps(5) forwards;
+}
+.achievement-toast.out {
+    animation: ach-slide-out 0.4s steps(5) forwards;
+}
+
+.achievement-toast-icon {
+    font-size: 1.9rem;
+    image-rendering: pixelated;
+}
+.achievement-toast-title {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+}
+.achievement-toast-name {
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+}
+
+@keyframes ach-slide-in {
+    0%   { opacity: 0; transform: translateX(40px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+@keyframes ach-slide-out {
+    0%   { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(40px); }
+}
+
+/* ================================================================
+   响应式
+   ================================================================ */
+@media (max-width: 768px) {
+    .ach-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .ach-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    .ach-badge-icon {
+        font-size: 1.6rem;
+    }
+    .ach-badge-name {
+        font-size: 0.72rem;
+    }
+    .achievement-toast-host {
+        top: 64px;
+        right: 10px;
+        left: 10px;
+    }
+    .achievement-toast {
+        min-width: 0;
+        max-width: none;
+    }
+}
